@@ -9,6 +9,9 @@ The aim of the application is to make a practical and useful application that ap
 * Use Azure Table Storage for a database, can be optimized for querying over editing as in most cases the data will be read rather than modified
 * Use translation keys for everythign that comes from the API, translation happens on the front-end exclusively (except for user entered values)
 
+Documentation
+-------------
+
 This wiki serves as project documentation. Bellow is a list of pages that document the structure of the project, both in terms of files and directories and as data storage and so on.
 
 * [Project Structure](https://github.com/Andrei15193/HintKeep/wiki/Project-Structure)
