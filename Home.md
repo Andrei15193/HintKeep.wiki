@@ -7,7 +7,7 @@ The aim of the application is to make a practical and useful application that ap
 * Apply the CQRS architectural pattern as much as it can be possible on the back-end side
 * Apply the MVVM architectural pattern as much as it can be possible on the front-end side to demonstrate an alternative to the Flux architectural pattern
 * Use Azure Table Storage for a database, can be optimized for querying over editing as in most cases the data will be read rather than modified
-* Use translation keys for everythign that comes from the API, translation happens on the front-end exclusively (except for user entered values)
+* Use translation keys for everything that comes from the API, translation happens on the front-end exclusively (except for user entered values)
 
 Documentation
 -------------
