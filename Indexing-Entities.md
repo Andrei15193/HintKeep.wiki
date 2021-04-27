@@ -33,24 +33,6 @@ Here, the order in which entities are stored is critical because it should accou
   Other Properties
 ```
 
-This is the cross-partition index structure/pattern.
-
-Indexed Entities
-----------------
-
-### Users
-
-Cross-Partition Index
-``` yml
-- PartitionKey: toLowerCase(user.emailAddress)
-  RowKey: LoginType
-  UserId: userId
-
-- PartitionKey: userId
-  RowKey: "details"
-  Other Properties
-```
-
 ### Accounts
 
 Single-Partition Index
