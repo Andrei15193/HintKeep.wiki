@@ -33,6 +33,8 @@ Here, the order in which entities are stored is critical because it should accou
   Other Properties
 ```
 
+Indexed Entities
+----------------
 ### Accounts
 
 Single-Partition Index
