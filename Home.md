@@ -14,6 +14,8 @@ The aim of the application is to make a practical and useful application that ap
 * Use Azure Bicep files for describing and deploying to the Azure infrastructure.
 * Use [netlify.com](https://www.netlify.com/) for deploying the front-end, both `hintkeep.net` and `www.hintkeep.net` should work, HTTPS is mandatory.
 
+Deployment and hosting details are on [HintKeep@next Azure Web Apps Infrastructure](https://github.com/Andrei15193/HintKeep/wiki/HintKeep@next-Azure-Web-Apps-Infrastructure), there are other alternatives such as using Azure Container Instances, but in the end with all the desired environments it will end up 2 or 3 times as expensive. They are not the right pick for hosting a 24/7 web app, but they are an excellent fit for background jobs.
+
 Documentation
 -------------
 
