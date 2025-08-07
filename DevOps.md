@@ -1,1 +1,38 @@
+## Hosting Overview
+
+The application is hosted on:
+* Azure (Functions + Storage Account)
+* Netlify (Frontend)
+
+### Manual Steps
+
+* Configure a Service Principal for deploying from GitHub Actions using Federated Credentials with environment setting  
+  TODO: add screen captures
+
+  * https://github.com/Azure/login?tab=readme-ov-file#login-with-openid-connect-oidc-recommended
+  * Go to Entra ID
+    * Go to App Registrations
+    * Add an App Registration
+    * Under Certificates & Secrets go to Federated Credentials
+    * Add a credential for each GitHub Environment (the App Registration/Service Principal can be reused across environments)
+    * Selected the desired subscription
+    * Go to Access Control (IAM)
+    * Add an Owner Role Assignment for the above mentioned App Registration + limit role assignment to service principal and specific storage roles
+
+  * Configure a Netlify Project (app) with related DNS configuration  
+    TODO: add screen captures
+
+  * Add a .bicepparam file for the environment providing all of the required parameters  
+    TODO: add code snippets as to how this can be done, or screen captures
+
+### Automated Steps
+
+* Provisioning and updating Azure Resources using Bicep templates
+* Update Netlify app environment variables
+* Ensuring post-processing scripts are added
+
+## Diagrams
+
+TODO: detail deployment flows development and release with zero-downtime deployments.
+
 ![HintKeep Development Environment Deployment Flow](https://github.com/user-attachments/assets/8d2f6d56-fd5c-411e-9068-86103d708d59)
