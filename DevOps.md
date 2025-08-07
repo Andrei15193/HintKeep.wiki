@@ -6,7 +6,7 @@ The application is hosted on:
 
 ### Manual Steps
 
-* Configure a Service Principal for deploying from GitHub Actions using Federated Credentials with environment setting  
+* Configure a Service Principal for deploying from GitHub Actions using Federated Credentials with environment setting
   TODO: add screen captures
 
   * https://github.com/Azure/login?tab=readme-ov-file#login-with-openid-connect-oidc-recommended
@@ -20,10 +20,10 @@ The application is hosted on:
     * Go to Access Control (IAM)
     * Add an Owner Role Assignment for the above mentioned App Registration + limit role assignment to service principal and specific storage roles
 
-  * Configure a Netlify Project (app) with related DNS configuration  
+  * Configure a Netlify Project (app) with related DNS configuration
     TODO: add screen captures
 
-  * Add a .bicepparam file for the environment providing all of the required parameters  
+  * Add a .bicepparam file for the environment providing all of the required parameters
     TODO: add code snippets as to how this can be done, or screen captures
 
   * Configure all of these in GitHub
@@ -35,6 +35,11 @@ The application is hosted on:
 * Provisioning and updating Azure Resources using Bicep templates
 * Update Netlify app environment variables
 * Ensuring post-processing scripts are added
+  ![Netlify Post-Process Scripts](https://github.com/user-attachments/assets/4be0e767-af7b-48aa-b368-2baa8e564ec2)
+
+  These would be provided as separate files under `.infrastructure/Netlify`, the file name itself will be the script name in Netlify
+
+  Environment variables are added using the rest API, probably only the HintKeep API URL
 
 ## Diagrams
 
