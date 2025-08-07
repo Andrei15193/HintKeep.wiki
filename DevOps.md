@@ -26,6 +26,10 @@ The application is hosted on:
   * Add a .bicepparam file for the environment providing all of the required parameters  
     TODO: add code snippets as to how this can be done, or screen captures
 
+  * Configure all of these in GitHub
+    ![GitHub Configuration](https://github.com/user-attachments/assets/598801a9-d73a-4a43-8228-6d3c994619d8)
+
+
 ### Automated Steps
 
 * Provisioning and updating Azure Resources using Bicep templates
