@@ -10,6 +10,7 @@ The application is hosted on:
   TODO: add screen captures
 
   * https://github.com/Azure/login?tab=readme-ov-file#login-with-openid-connect-oidc-recommended
+  * https://learn.microsoft.com/en-gb/entra/workload-id/workload-identity-federation-create-trust?pivots=identity-wif-apps-methods-azp#github-actions
   * Go to Entra ID
     * Go to App Registrations
     * Add an App Registration
