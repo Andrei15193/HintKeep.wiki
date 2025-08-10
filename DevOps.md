@@ -11,6 +11,10 @@ The application is hosted on:
 * Setup Personal Access Token to deploy sites
 * Setup project, these maps to an account and the project slug maps to the account ID
 * Setup individual sites for each environment + DNS configuration, also get the site ID (guid) for environment config (vars & post process scripts)
+  * https://open-api.netlify.com/
+  * Ensure environment variable: https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#environment-variables
+  * Ensure post-process script: https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#snippets
+  * [Zip] Deploy site: https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#zip-file-method
 
 TODO: Add screen captures.
 
