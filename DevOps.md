@@ -6,6 +6,14 @@ The application is hosted on:
 
 ### Manual Steps
 
+#### Configure Netlify
+
+* Setup Personal Access Token to deploy sites
+* Setup project, these maps to an account and the project slug maps to the account ID
+* Setup individual sites for each environment + DNS configuration, also get the site ID (guid) for environment config (vars & post process scripts)
+
+#### Configuring Azure Service Principal
+
 * Configure a Service Principal for deploying from GitHub Actions using Federated Credentials with environment setting  
   TODO: add screen captures
 
