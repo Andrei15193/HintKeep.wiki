@@ -6,7 +6,7 @@ The application is hosted on:
 
 ### Manual Steps
 
-* Configure a Service Principal for deploying from GitHub Actions using Federated Credentials with environment setting
+* Configure a Service Principal for deploying from GitHub Actions using Federated Credentials with environment setting  
   TODO: add screen captures
 
   * https://github.com/Azure/login?tab=readme-ov-file#login-with-openid-connect-oidc-recommended
@@ -20,10 +20,10 @@ The application is hosted on:
     * Go to Access Control (IAM)
     * Add an Owner Role Assignment for the above mentioned App Registration + limit role assignment to service principal and specific storage roles
 
-  * Configure a Netlify Project (app) with related DNS configuration
+  * Configure a Netlify Project (app) with related DNS configuration  
     TODO: add screen captures
 
-  * Add a .bicepparam file for the environment providing all of the required parameters
+  * Add a .bicepparam file for the environment providing all of the required parameters  
     TODO: add code snippets as to how this can be done, or screen captures
 
   * Configure all of these in GitHub
