@@ -1,5 +1,7 @@
 ## Environment Overview
 
+TODO: separate this into multiple pages, it's getting heavy.
+
 HintKeep is an app deployed in the cloud using two platforms, Netlify for the frontend and DNS configuration, and Azure for the backend and storage.
 
 **Used Services and Features**
