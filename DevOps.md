@@ -1,8 +1,42 @@
-## Hosting Overview
+## Environment Overview
 
-The application is hosted on:
-* Azure (Functions + Storage Account)
-* Netlify (Frontend)
+HintKeep is an app deployed in the cloud using two platforms, Netlify for the frontend and DNS configuration, and Azure for the backend and storage.
+
+**Used Services and Features**
+
+* Netlify
+  * Account
+    * Projects (sites)
+      * Zip deployments
+      * DNS configuration
+      * Environment variables
+      * Post-processing scripts
+* Azure
+  * Entra ID
+    * Service Principals
+  * Environment Resource Group
+    * App Service Plan (shared)
+      * Functions App
+        * System Managed Identity
+      * Storage Account
+  * Azure Bicep
+  * Zip deployments
+* GitHub
+  * Repository
+  * Issues
+  * Actions
+  * Wiki
+  * Projects
+
+![architecture overview](https://github.com/user-attachments/assets/a1eb48b0-ede0-44f0-9122-c7146bbdff75)
+
+## Setup and Configuration
+
+### Prerequisites
+
+* Azure Account: [Microsoft Azure | Create Your Azure Free Account Or Pay As You Go](https://azure.microsoft.com/pricing/purchase-options/azure-account)
+* Netlify Account: [Netlify | Sign up to deploy your project](https://app.netlify.com/signup)
+* GutHub Account [GitHub | Sign up for GitHub](https://github.com/signup)
 
 ### Manual Steps
 
