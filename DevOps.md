@@ -90,6 +90,42 @@ From the Azure Portal, navigate to Entra ID.
 Under **Manage**, select **App Registrations** and click on **New registration**.  
 ![add app registration](https://github.com/user-attachments/assets/1202f5a2-a8d3-43c7-bc1e-36c89982a980)
 
+Fill the form, generally, there should be a Service Principal (App Registration) for each environment or group of environments when allowing access at the subscription level for extra security and traceability. Click on **register**.  
+![creating app registration](https://github.com/user-attachments/assets/fd75006f-7183-445f-9e90-1fe5d2f885a9)
+
+Once created, under **Manage** navigate to **Certificates & Secrets**, select **Federated credentials** and click on **Add credential**.  
+![federated credentials](https://github.com/user-attachments/assets/182440fa-68b0-418c-82c6-d019a39f5139)
+
+GitHub is a recognized 3rd party by Azure (both owned by Microsoft) and is allowed to retrieve access tokens and perform actions on behalf of the App Registration inside Azure limited to the role assignments. The environment deployment flow is configured, multiple credentials can be configured for the same App Registration allowing it to be reused across multiple environments.
+
+Once the form has been filled with all required fields, click **Add**.  
+![add federated credential](https://github.com/user-attachments/assets/cad6db1d-92b1-46b7-bea3-09dbc8b5e9a0)
+
+Go to the **Overview** of the App Registration and copy the **Display name**. Copy the Application ID and Tenant ID as well, this will be configured in GitHub as well.  
+![copy app registration display name](https://github.com/user-attachments/assets/0e34f475-eda3-4b54-95c8-0c2b66e86610)
+
+Go to **Subscriptions**, select the one where deployments will be made, navigate to **Access Control (IAM)** and click on **Add** then **Add role assignment**.  
+![add role assignment](https://github.com/user-attachments/assets/95a6caf4-928d-4a4c-98a0-16b86b51d6f3)
+
+Navigate to **Privileged roles**, then select **Owner** and click **Next**. The service principal needs to be able to both create resources (including resource groups) as well as assign roles to the system assigned managed identity.  
+![select owner role](https://github.com/user-attachments/assets/100156f5-6fb0-4ed3-947f-76df334186b9)
+
+Click on **Select members**, then search for the App Registration display name, select it and then click on **Select**.  
+![select app registration](https://github.com/user-attachments/assets/8028d9c2-f15f-448f-9431-f908a805f2a8)
+
+The Owner role is a highly privileged role which can perform role assignments to any other object (user, groups, itself), the roles it is allowed to assign should be limited to the ones that are required by the managed identity. Click on **Select roles and principals**.  
+![restrict role assignments to the service principal](https://github.com/user-attachments/assets/8ad5c747-bfcc-45ee-b18d-42769452c1fa)
+
+Under **Constrain roles** click on **Configure**, filter the roles by "storage data contributor" and select the ones related to the Storage Account, any other roles that the managed identity requires should be selected as well.  
+![select constrained roles](https://github.com/user-attachments/assets/2db691b3-a910-4107-bc8c-20cb25906ea3)
+
+Once configured, click on the **Save** buttons. The service principal will not be able to assign other roles than the specified ones.  
+![confirm constrained roles](https://github.com/user-attachments/assets/158fc2d5-8b8c-4c93-8243-24f29e3e9daa)
+
+Click on **Review + assign**. With that the Azure manual configuration is complete, everything else is handled through Azure Bicep (ARM) deployments.  
+![review and assign role assignment](https://github.com/user-attachments/assets/30e46229-87bc-4e5e-ac18-6c88d08eb45e)
+
+
 
 
 ---
