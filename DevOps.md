@@ -30,7 +30,7 @@ HintKeep is an app deployed in the cloud using two platforms, Netlify for the fr
   * Wiki
   * Projects
 
-![architecture overview](DevOps/architecture%20overview.png)
+![architecture overview](DevOps/architecture-overview.png)
 
 ## Setup and Configuration
 
