@@ -46,7 +46,7 @@ HintKeep is an app deployed in the cloud using two platforms, Netlify for the fr
 #### Configure Netlify
 
 * [Configure Netlify Personal Access Token for Deployments](Configure-Netlify-Personal-Access-Token-for-Deployments)
-* [Netlify Project Configuration](Netlify-Project-Configuration)
+* [Configure Netlify Project](Configure-Netlify-Project)
 
 #### Configure Azure
 
