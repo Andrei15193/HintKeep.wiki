@@ -45,32 +45,8 @@ HintKeep is an app deployed in the cloud using two platforms, Netlify for the fr
 
 #### Configure Netlify
 
-##### Personal Access Token for Deployments
-
-[Configure Netlify Personal Access Token for Deployments](Configure-Netlify-Personal-Access-Token-for-Deployments)
-
-##### Project Configuration (site)
-
-Navigate to the associated team of the Netlify account, click on **Add new project** and then select **deploy manually**, all used features are covered by the free tier.  
-![team details](https://github.com/user-attachments/assets/5ebdf64d-4b78-40e2-a205-4b3d0eb771e6)
-
-Select or drag and drop a folder containing an `index.html` file.  
-![upload index.html](https://github.com/user-attachments/assets/bb03547b-9086-4110-bb85-3eb6b94a63d3)
-
-Go to **Project configuration** and click on **Change project name**.  
-![project configuration](https://github.com/user-attachments/assets/f6a9c4b0-7d02-4913-ae33-8ddc25e15354)
-
-Enter the new name, prefix it with hintkeep to provide a namespace for it. Copy the project ID (site ID), this will be configured in GitHub later on.  
-![change project name](https://github.com/user-attachments/assets/46d783fd-94e8-408f-a915-77c9178fedc1)
-
-Navigate to **Domain management**, click on **Add a domain** and select **add a domain you already own**.  
-![project domain management](https://github.com/user-attachments/assets/d150e05a-8f59-43f0-b0a5-a53606b11679)
-
-Fill the form, verify and then add the subdomain.  
-![verify subdomain](https://github.com/user-attachments/assets/0c91513f-6ac2-4120-9663-ed32bfb4e168)
-
-Under HTTPS click on force HTTPS, a certificate will be acquired and rotated using [Let's Encrypt](https://letsencrypt.org/).  
-![force HTTPS](https://github.com/user-attachments/assets/684aa56f-a466-45ba-af0d-ad1435e510e7)
+* [Configure Netlify Personal Access Token for Deployments](Configure-Netlify-Personal-Access-Token-for-Deployments)
+* [Netlify Project Configuration](Netlify-Project-Configuration)
 
 #### Configure Azure
 
