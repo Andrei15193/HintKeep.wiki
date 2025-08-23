@@ -56,13 +56,7 @@ HintKeep is an app deployed in the cloud using two platforms, Netlify for the fr
 
 #### Configure GitHub
 
-* Create & Configure Environments
-
-* Configure all of these in GitHub
-  ![GitHub Configuration](https://github.com/user-attachments/assets/598801a9-d73a-4a43-8228-6d3c994619d8)
-
----
----
+* [Configure GitHub Environment](Configure-GitHub-Environment)
 
 ### Automated Steps
 
