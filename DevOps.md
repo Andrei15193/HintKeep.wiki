@@ -60,49 +60,60 @@ HintKeep is an app deployed in the cloud using two platforms, Netlify for the fr
 
 ### Automated Steps
 
-* Provisioning and updating Azure Resources using Bicep templates
-* Update Netlify app environment variables
-* Ensuring post-processing scripts are added
-  ![Netlify Post-Process Scripts](https://github.com/user-attachments/assets/4be0e767-af7b-48aa-b368-2baa8e564ec2)
+For builds and deployments the project uses GitHub actions. All pipelines are defined in `.github/workflows/` as required by the platform.
 
-  These would be provided as separate files under `.infrastructure/Netlify`, the file name itself will be the script name in Netlify
+During deployments, provisioning templates (Azure Bicep) are deployed beforehand to ensure resources are available and properly configured. All related templates and parameter files are located in `.infrastructure/`.
 
-  Environment variables are added using the rest API, probably only the HintKeep API URL
+As part of deployment, Netlify projects (sites) are updated with variables and post-processing scripts. The former are set through the deployment job while the latter are specified in files under `.infrastructure/Netlify/Post-Processing Scripts/`.
 
-## Diagrams
+#### Build
 
-TODO: detail deployment flows development and release with zero-downtime deployments using deployment slots and branch deployments.
+The build is split in two jobs, one that builds the WebClient and the other that builds the GraphQL API. Each job publishes a related artifact containing the deployment files, the artifact itself is a ZIP archive containing the build files. When downloaded, the files are no longer in a ZIP archive and need to be packaged depending on deployment details (ZIP, FTP, git push and so on).
 
-![HintKeep Development Environment Deployment Flow](https://github.com/user-attachments/assets/8d2f6d56-fd5c-411e-9068-86103d708d59)
+##### WebClient Build (webpack)
 
-### Dotnet Build
+The related `package.json` file defines several scripts that are used both for local development and to generate release (production) builds.
 
-`dotnet test --configuration Debug`
+Release/production builds are minified and have a number of other optimizations applied to them in order to reduce the bundle size as much as possible.
 
-`dotnet publish --configuration Release`
+Bundles within the WebClient are optimized further to extract libraries into separate files composed of the library name and content hash allowing browsers to effectively cache the file between deployments. All of these are configured in `webpack.config.ts`.
 
-### Webpack Build
+##### GraphQL Build (dotnet)
 
-`npm run test`
+Although the related directory contains a `package.json`, the referenced packages and defined scripts are used exclusively for development. The GraphQL application is deployed as an Azure Functions app and requires the SDK to be available when running the application, this is the reason the `dotnet watch` command needs to be launched through and `npm` script rather than directly.
 
-`npm run build:release` -> `webpack --mode Production`
+All build steps in the pipeline use the dotnet tooling directly, first testing the solution in `Debug` mode and afterwards publishing the application in `Release` mode. The key difference is that the GraphQL project contains both the code and the tests where the latter are included only for `Debug` builds. This configuration allows for both application code and tests to be located in the same project, side-by-side, making it easy to browse and maintain.
 
-### Deployment
+#### Deploy
 
-Bottom-up deployment for zero-downtime. 1st data-layer, 2nd backend and 3rd frontend deployment.
+Deployments are performed using a bottom-up approch assuming that new versions of the application are backwards compatible with the immediate previous version. Non-adjacent versions can contain breaking changes though.
 
-Staged deployment
-1. Bicep deployment (create & configure resources)
-2. Functions app deployment (publish application)
-3. Netlify configuration (ensure environment variables & sync post-process scripts)
-4. Netlify deployment (publish application)
+The first step in the deployment is the Azure Bicep deployment which ensures all resources are available and configured. The application uses Azure Functions and Azure Storage Accounts and connects the two through system managed identities, there are no connection strings anywhere in the configuration.
 
-#### Azure Deployment
+Adding configurations does not harm the current version of the application as these would be values that are simply not read. Azure Table Storage is updated through this step as well, but only by adding missing tables, no tables or records are automatically deleted. Any removal of records or tables needs to be performed manually or through the application by user action or background job.
+
+The second step is GraphQL deployment, once again, there can be no breaking changes introduced with the previous version, the WebClient can continue to work even with the new version as any new definitions that are added are simply not yet used.
+
+Finally, the WebClient is deployed to Netlify in a similar fashion. First, the environment variables and post-process scripts are applied to the target project (site). Once again, these changes are backwards compatible with what is already deployed.
+
+Once the project (site) is configured the app itself is deployed providing a new set of features to users.
+
+At every step, the deployment can fail and only apply halfway, because the deploy version is backwards compatible with the current version, there is no break in functionality. The app continues to work until it has been fully deployed across infrastructures.
+
+![HintKeep Development Environment Deployment Flow](DevOps/hintkeep-development-environment-deployment-flow.png)
+
+## Development
+
+To work locally, after cloning the repository run `npm install` in both `GraphQL` and `WebClient` directories to restore related packages, then use the predefined tasks in VS Code to run the application or run `npm run azurite` and `npm run dev` npm scripts to launch the GraphQL project and `npm run dev` for the WebClient.
+
+## References
+
+**Azure Deployment**
 
 * https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview
+* https://learn.microsoft.com/cli/azure/functionapp#az-functionapp-deploy
 
-
-#### Netlify Deployment
+**Netlify Deployment**
 
 * https://open-api.netlify.com/
 * Ensure environment variable: https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#environment-variables
