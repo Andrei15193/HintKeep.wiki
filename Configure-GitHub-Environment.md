@@ -34,6 +34,7 @@ GitHub allows environments to be defined and have different configurations for i
    The following are secrets that are set in the Azure Functions app as part of the application configuration. A deployment will succeed without these, however the applicaiton will not run.
    | Name | Description |
    | ---- | ----------- |
+   | HINTKEEP_SIGNING_KEY | A key used for signing authentication tokens (JWT) to protect against forgeries. |
    | HINTKEEP_HASH_KEY | A key used alongside algorithms for hashing sensitive information such as the password or email address of a user. |
 
    ----
