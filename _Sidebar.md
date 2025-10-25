@@ -1,4 +1,4 @@
-**[Home](../)**
+**[Home](../wiki)**
 
 **[DevOps](DevOps)**  
 [Configure Netlify Personal Access Token for Deployments](Configure-Netlify-Personal-Access-Token-for-Deployments)  
