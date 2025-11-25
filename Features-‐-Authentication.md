@@ -1,4 +1,4 @@
-﻿**Source document:** [Authentication.feature](https://github.com/Andrei15193/HintKeep/tree/vNext-bdd/Features/Authentication.feature).
+﻿**Source document:** [Authentication.feature](https://github.com/Andrei15193/HintKeep/tree/vNext/Features/Authentication.feature).
 
 **As a** user  
 **I want to** be able to log in  
