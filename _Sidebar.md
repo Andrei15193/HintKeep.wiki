@@ -1,4 +1,4 @@
-**[Home](../wiki)**
+﻿**[Home](../wiki)**
 
 **[DevOps](DevOps)**  
 [Configure Netlify Personal Access Token for Deployments](Configure-Netlify-Personal-Access-Token-for-Deployments)  
@@ -7,8 +7,8 @@
 [Configure GitHub Environment](Configure-GitHub-Environment)
 
 **HintKeep Stories**  
-[Request‐Maxing in Dotnet](HintKeep-Stories-‐-Request‐Maxing-in-Dotnet)  
-[Sweet Authentication](HintKeep-Stories-‐-Sweet-Authentication)
+[Request-Maxing in Dotnet](HintKeep-Stories-&#8208;-Request&#8208;Maxing-in-Dotnet)  
+[Sweet Authentication](HintKeep-Stories-&#8208;-Sweet-Authentication)
 
 **Features**  
-[Features - feature name](Features-&#8208;-feature-name)
+[Features - Authentication](Features-&#8208;-Authentication)
