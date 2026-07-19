@@ -11,4 +11,6 @@
 [Sweet Authentication](HintKeep-Stories-&#8208;-Sweet-Authentication)
 
 **Features**  
+[Features - Register user account](Features-&#8208;-Register-user-account)  
+
 [Features - Authentication](Features-&#8208;-Authentication)
