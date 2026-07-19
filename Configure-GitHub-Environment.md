@@ -48,7 +48,7 @@ GitHub allows environments to be defined and have different configurations for i
 
    | Name | Description |
    | ---- | ----------- |
-   | HINTKEEP_ENVIRONMENT_TYPE | The environment type enabling a more developer rich environment or have it prepared for release. Can be `Development`, `Staging` or `Release`. |
+   | HINTKEEP_ENVIRONMENT_TYPE | The environment type enabling a more developer rich environment or have it prepared for release. Can be `development`, `staging` or `release`. |
    | NETLIFY_TEAM_ID | The Netlify team ID (slug) used for updating projects (sites) during deployments. For more information see [Configure Netlify Project](Configure-Netlify-Project) |
    | NETLIFY_SITE_ID | The Netlify project ID (site) used for updating post-process scripts & variables during deployments. For more information see [Configure Netlify Project](Configure-Netlify-Project) |
 
