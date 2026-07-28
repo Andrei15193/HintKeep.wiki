@@ -1,4 +1,5 @@
-﻿**Source document:** [RegisterUserAccount.feature](https://github.com/Andrei15193/HintKeep/tree/vNext-features/sign-up/Features/RegisterUserAccount.feature).
+﻿**Source document:** [RegisterUserAccount.feature](https://github.com/Andrei15193/HintKeep/tree/vNext-features/sign-up/Features/RegisterUserAccount.feature).  
+`@ignore`
 
 **As a** user  
 **I want to** sign up  
@@ -12,7 +13,7 @@
 
 **Then** I can see the "sign up" page  
 **And** I can see the "username" field  
-**And** I can see the "password" field  
+**And** I can see the "password" field -> confirm password? so another field for it.  
 **And** I can see the "hint" field  
 **And** I can see the "sign up" button
 
@@ -20,7 +21,7 @@
 
 **Given** the sign up page  
 **And** the "username" field filled with "username"  
-**And** the "password" field filled with "passWORD$123"  
+**And** the "password" field filled with "passWORD$123" -> confirm password? so another field for it.  
 **And** the "hint" field filled with "account hint"  
 **And** the "email" field filled with "test@email.com"
 

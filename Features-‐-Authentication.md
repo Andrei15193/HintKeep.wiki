@@ -7,37 +7,34 @@
 ### Scenario: Login with missing account
 
 **Given** the landing page  
-**And** I click on "Use application locally"  
 **And** I see "HintKeep - Login"
 
 **When** I enter "test" for "Username"  
 **And** I enter "pa$$w0rd123" for "Password"  
-**And** I click on 'Login'
+**And** I click on the login button
 
 **Then** I see the "Wrong credentials. Try again or follow the password recovery steps." error message for "Username"
 
 ### Scenario: Login with existing account and wrong credentials
 
 **Given** the landing page  
-**And** I click on "Use application locally"  
 **And** I see "HintKeep - Login"  
 **And** there is an existing user with "test" username, "pa$$w0rd123" password and "test hint" hint
 
 **When** I enter "test" for "Username"  
 **And** I enter "wrong pa$$w0rd123" for "Password"  
-**And** I click on 'Login'
+**And** I click on the login button
 
 **Then** I see the "Wrong credentials. Try again or follow the password recovery steps." error message for "Username"
 
-### Scenario: Login with existing account and matching credentials
+### Scenario: Login with existing account and matching credentials `@ignore`
 
 **Given** the landing page  
-**And** I click on "Use application locally"  
 **And** I see "HintKeep - Login"  
 **And** there is an existing user with "test" username, "pa$$w0rd123" password and "test hint" hint
 
 **When** I enter "test" for "Username"  
 **And** I enter "pa$$w0rd123" for "Password"  
-**And** I click on 'Login'
+**And** I click on the login button
 
 **Then** I see "HintKeep - Accounts"
