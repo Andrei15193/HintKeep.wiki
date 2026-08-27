@@ -4,7 +4,7 @@
 **I want to** be able to log in  
 **So that** I can use the app
 
-### Scenario: Login page `@ignore-graphql`
+### Scenario: Login page `@ignore`
 
 **Given** the landing page
 
@@ -15,7 +15,7 @@
 * I see the "login with LocalDB" button  
 * I see the "sign up" link
 
-### Scenario: Login with missing account `@ignore-graphql`
+### Scenario: Login with missing account `@ignore`
 
 **Given** the landing page
 
@@ -25,7 +25,7 @@
 
 **Then** I see "Wrong credentials. Try again or follow the password recovery steps." error message for the "Username" field
 
-### Scenario: Login with existing account and wrong credentials `@ignore-graphql`
+### Scenario: Login with existing account and wrong credentials `@ignore`
 
 **Given** the landing page  
 **And** there is an existing user with "test" username, "pa$$w0rd123" password and "test hint" hint
@@ -36,7 +36,7 @@
 
 **Then** I see "Wrong credentials. Try again or follow the password recovery steps." error message for the "Username" field
 
-### Scenario: Login with existing account and matching credentials `@ignore-graphql`
+### Scenario: Login with existing account and matching credentials `@ignore`
 
 **Given** the landing page  
 **And** there is an existing user with "test" username, "pa$$w0rd123" password and "test hint" hint
