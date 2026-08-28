@@ -4,45 +4,45 @@
 **I want to** be able to log in  
 **So that** I can use the app
 
-### Scenario: Login page `@ignore`
+### Scenario: Login page `@ignore-webclient`
 
 **Given** the landing page
 
-**Then** I see the "Login" page  
-* I see the "username" field  
-* I see the "password" field  
-* I see the "login" button  
-* I see the "login with LocalDB" button  
-* I see the "sign up" link
+**Then** I am on the "login" page  
+**And** I have the "username" field  
+**And** I have the "password" field  
+**And** I have the "login" button  
+**And** I have the "login with localDB" button  
+**And** I have the "sign up" link
 
-### Scenario: Login with missing account `@ignore`
+### Scenario: Login with missing account `@ignore-webclient`
 
 **Given** the landing page
 
-**When** I enter "test" for "Username"  
-**And** I enter "pa$$w0rd123" for "Password"  
-**And** I click on the login button
+**When** I enter "test" in the "username" field  
+**And** I enter "pa$$w0rd123" in the "password" field  
+**And** I press the login button
 
-**Then** I see "Wrong credentials. Try again or follow the password recovery steps." error message for the "Username" field
+**Then** I have "Wrong credentials. Please try again or follow the password recovery steps" error message for the "username" field
 
-### Scenario: Login with existing account and wrong credentials `@ignore`
-
-**Given** the landing page  
-**And** there is an existing user with "test" username, "pa$$w0rd123" password and "test hint" hint
-
-**When** I enter "test" for "Username"  
-**And** I enter "wrong pa$$w0rd123" for "Password"  
-**And** I click on the login button
-
-**Then** I see "Wrong credentials. Try again or follow the password recovery steps." error message for the "Username" field
-
-### Scenario: Login with existing account and matching credentials `@ignore`
+### Scenario: Login with existing account and wrong credentials `@ignore-webclient`
 
 **Given** the landing page  
-**And** there is an existing user with "test" username, "pa$$w0rd123" password and "test hint" hint
+**And** a user with "test" username and "PA$$w0rd123" password
 
-**When** I enter "test" for "Username"  
-**And** I enter "pa$$w0rd123" for "Password"  
-**And** I click on the login button
+**When** I enter "test" in the "username" field  
+**And** I enter "wrong password" in the "password" field  
+**And** I press the login button
 
-**Then** I see the "Accounts" page
+**Then** I have "Wrong credentials. Please try again or follow the password recovery steps" error message for the "username" field
+
+### Scenario: Login with existing account and matching credentials `@ignore-webclient`
+
+**Given** the landing page  
+**And** a user with "test" username and "PA$$w0rd123" password
+
+**When** I enter "test" in the "username" field  
+**And** I enter "PA$$w0rd123" in the "password" field  
+**And** I press the login button
+
+**Then** I am on the "accounts" page
